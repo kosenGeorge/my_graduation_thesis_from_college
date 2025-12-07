@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Способы оплаты</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .payment-methods {
+    background-color: #fff;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .payment-methods h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .payment-methods ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  .payment-methods ul li {
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .payment-methods ul li:hover {
+    background-color: #f8f8f8;
+    transform: translateY(-2px);
+  }
+  .payment-methods ul li img {
+    max-height: 30px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .payment-methods ul li span {
+    font-size: 16px;
+    vertical-align: middle;
+  }
+  .qr-code {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  .qr-code img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+  }
+  .qr-code button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #555;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .qr-code button:hover {
+    background-color: #333;
+  }
+  .qr-code.active {
+    display: flex;
+  }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Способы оплаты</h1>
+        <div class="payment-methods">
+          <h2>Выберите предпочтительный способ оплаты:</h2>
+          <ul>
+            <li onclick="showCashPayment()">
+              <div class="payment-info">
+                <h3><i class="fas fa-money-bill-wave"></i> Оплата наличными или картой</h3>
+                <p>Оплата в отделении банка или магазина. <a href="#">Подробнее</a></p>
+              </div>
+            </li>
+            <li onclick="showQRCode('Оплата через QR-код', 'QR-код')">
+              <div class="payment-info">
+                <h3><i class="fas fa-qrcode"></i> QR-код</h3>
+                <p>Оплата через мобильное приложение банка.</p>
+              </div>
+            </li>
+            <li onclick="showQRCode('Оплата через Mir', 'Мир')">
+              <div class="payment-info">
+                <h3><i class="fab fa-cc-visa"></i> Мир</h3>
+                <p>Оплата через мобильное приложение "Мир".</p>
+              </div>
+            </li>
+            <li onclick="showQRCode('Оплата через Visa', 'Visa')">
+              <div class="payment-info">
+                <h3><i class="fab fa-cc-visa"></i> Visa</h3>
+                <p>Оплата через терминал оплаты.</p>
+              </div>
+            </li>
+            <li onclick="showQRCode('Оплата через Mastercard', 'Mastercard')">
+              <div class="payment-info">
+                <h3><i class="fab fa-cc-mastercard"></i> Mastercard</h3>
+                <p>Оплата через терминал оплаты.</p>
+              </div>
+            </li>
+            <!-- Добавьте остальные способы оплаты здесь -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="qr-code">
+        <canvas id="qrCodeCanvas"></canvas>
+        <button onclick="closeQRCode()">Закрыть</button>
+      </div>
+
+      <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+<script>
+  function showCashPayment() {
+    alert("Для оплаты наличными или картой обратитесь в ближайшее отделение банка или магазина. Инструкции можно найти по ссылке.");
+  }
+
+  function showQRCode(text, paymentMethod) {
+    var qrcode = new QRCode(document.getElementById("qrCodeCanvas"), {
+      text: text,
+      width: 256,
+      height: 256,
+      colorDark : "#000000",
+      colorLight : "#ffffff",
+      correctLevel : QRCode.CorrectLevel.H
+    });
+    document.querySelector('.qr-code').style.display = 'flex';
+    document.querySelector('.qr-code button').textContent = `Закрыть (${paymentMethod})`;
+  }
+
+  function closeQRCode() {
+    document.querySelector('.qr-code').style.display = 'none';
+  }
+</script>
+</body>
+</html>

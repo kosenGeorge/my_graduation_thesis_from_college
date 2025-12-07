@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Genius</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../style/style-page2.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Your custom styles go here */
+        /* Example styles for articles */
+        .blog-post {
+          z-index: 9999;
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .blog-post-title {
+            margin-top: 0;
+        }
+        .blog-post-meta {
+            color: #666;
+        }
+        .modal-dialog {
+            
+            width: 80%;
+            max-width: 1200px;
+        }
+        .modal-content {
+          z-index: 9999;
+            padding: 20px;
+        }
+        .modal-header {
+            padding: 10px 20px;
+            border-bottom: none;
+        }
+        .modal-body {
+            padding: 20px;
+        }
+        .modal-footer {
+            padding: 10px 20px;
+            border-top: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header placeholder -->
+<header class="header" id="header">
+  <div class="header-content">
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="pageButton" data-page="index.html"><i class="fa-solid fa-house"></i> главная</a></li>
+        <li><a href="/html_doc/page-blog.html" class="pageButton"><i class="fa-brands fa-microblog"></i> блог</a></li>
+        <li><a href="/html_doc/page-instr.html" class="pageButton"><i class="fa-solid fa-wrench"></i> инструменты</a></li>
+      </ul>
+    </nav>
+    <div class="logo">GenFin</div>
+    <div class="nav-links">
+      <a href="https://dzen.ru/thematics/economy" class="pageButton"><i class="fa-solid fa-newspaper"></i> новости</a>
+      <a href="/html_doc/course_vid.html" class="pageButton"><i class="fa-solid fa-chalkboard"></i> курсы и вебинары</a>
+      <a href="/html_doc/o_nas.html" class="pageButton"><i class="fa-solid fa-circle-info"></i> о нас</a>
+    </div>
+  </div>
+</header>
+
+<div class="content_blog">
+    <!-- Button to open the modal -->
+    
+
+    <!-- Article list -->
+    <div class="wrapper">
+        <div class="top"><div class="title"><h1>Наш блог</h1></div>
+        <button type="button" class="btn btn-primary" id="createArticleButton">Создать статью</button></div>
+        <div class="content" id="articleList">
+            <!-- Existing articles -->
+            <div class="card first">
+                <h2><a href="#">Финансовая грамотность: ключ к успеху в управлении личными финансами</a></h2>
+                <p class="date">26 октября, 2024</p>
+                <p class="text">Финансовая грамотность — это умение эффективно управлять своими финансами, понимать основы экономики и финансов, а также принимать обоснованные финансовые решения. Этот навык является фундаментальным для каждого человека, независимо от возраста, образования или социального статуса. В данной статье мы рассмотрим важность финансовой грамотности, ее основные аспекты и способы ее развития.
+                  <br />
+                  Важность финансовой грамотности<br />
+                    1.  Управление личными финансами:  Финансовая грамотность помогает в составлении бюджета, планировании расходов и сбережений, что является основой для достижения финансовой стабильности и независимости.
+                  <br />
+                    2.  Предупреждение финансовых проблем: Знание финансовых рисков и умение их оценивать снижает вероятность попасть в долговую яму или стать жертвой мошенничества.
+                  <br />
+                    3.  Инвестиции и рост капитала: Финансовая грамотность позволяет понимать рынок инвестиций, выбирать подходящие инструменты и стратегии, чтобы сохранить и приумножить свои средства.
+              </div>
+            <div class="card">
+                <h2><a href="#">Инвестиции в криптовалюту: возможности и риски</a></h2>
+                <p class="date">1 декабря, 2024</p>
+                <p class="text">Криптовалюты, такие как Bitcoin, Ethereum и другие, стали одним из самых заметных явлений в мире финансов последних лет. Инвестиции в криптовалюту привлекают многих из-за их высокой волатильности и потенциально высокой доходности. Однако, как и любой другой финансовый инструмент, криптовалюты несут в себе определенные риски. В этой статье мы рассмотрим основные аспекты инвестирования в криптовалюту, их преимущества и недостатки. <br />
+                  Возможности инвестирования в криптовалюту <br />
+                  1.	Высокая доходность: Криптовалюты известны своей волатильностью, что может привести к значительному увеличению капитала в короткие сроки. <br />
+                  2.	Децентрализация: Криптовалюты работают на основе блокчейн-технологий, обеспечивая децентрализацию и отсутствие контроля со стороны государств или финансовых институтов. <br />
+                  3.	Инновационность: Инвестиции в криптовалюту также являются инвестициями в новые технологии, которые могут изменить будущее финансовых систем. <br />
+                  Риски инвестирования в криптовалюту<br />
+                  1.	Высокая волатильность: Высокая волатильность криптовалют может привести к быстрым и значительным потерям капитала. <br />
+                  2.	Низкая регулируемость: Отсутствие регулирования со стороны государств может привести к мошенничеству и нестабильности рынка. <br />
+                  3.	Технические риски: Криптовалюты зависят от сложных технологий, что может привести к техническим сбоям или взломам. <br />
+                  Как инвестировать в криптовалюту<br />
+                  1.	Исследование: Прежде чем инвестировать, необходимо тщательно изучить рынок криптовалют, выбрать подходящие активы и понять их фундаментальные показатели. <br />
+                  2.	Разделение рисков: Инвестировать следует только ту сумму, которую вы готовы потерять, и лучше не вкладывать все средства в один актив. <br />
+                  3.	Использование надежных платформ: Для покупки и хранения криптовалюты следует использовать надежные и защищенные платформы и кошельки. <br />
+                  4.	Постоянное отслеживание: Рынок криптовалют быстро меняется, поэтому важно постоянно следить за новостями и изменениями на рынке. <br />
+                  Заключение<br />
+                  Инвестиции в криптовалюту могут принести высокую прибыль, но также несут в себе значительные риски. Прежде чем вкладывать средства, необходимо тщательно оценить свои финансовые возможности и готовность к риску, а также провести исчерпывающее исследование рынка. Важно помнить, что инвестиции в криптовалюту должны быть частью хорошо диверсифицированного портфеля, а не его основой.
+                  </p>
+            </div>
+      <div class="card"><h2><a href="#">Мой опыт микроинвестирования</a></h2>
+        <p class="date">18 Декабря, 2024</p>
+        <p class="text">
+          Как начинающий инвестор, я выбрал микроинвестирование — стратегию, где я вкладываю небольшие суммы, чтобы постепенно создать свой капитал. Этот подход позволяет мне учиться на своих ошибках без больших финансовых потерь. <br />
+          
+          Каждую неделю я откладываю по 10 долларов и инвестирую их в ETF через мобильное приложение. Этот процесс автоматизирован, что упрощает задачу. За несколько месяцев я уже вижу рост моих инвестиций, и это вдохновляет меня продолжать. <br />
+          
+          Микроинвестирование — это не только способ создать капитал, но и путь к финансовой грамотности. Каждый маленький шаг вперед — это урок, который помогает мне лучше понимать мир финансов. <br />
+          </p>
+        </div>
+    </div>
+  </div>
+
+
+  
+
+  <div class="modal fade" id="createArticleModal" tabindex="-1" role="dialog" aria-labelledby="createArticleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createArticleModalLabel">Создать статью</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createArticleForm">
+                    <div class="form-group">
+                        <label for="articleTitle">Заголовок</label>
+                        <input type="text" class="form-control" id="articleTitle" placeholder="Введите заголовок" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="articleText">Текст статьи</label>
+                        <textarea class="form-control" id="articleText" rows="3" placeholder="Введите текст статьи" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="authorName">Имя автора</label>
+                        <input type="text" class="form-control" id="authorName" placeholder="Введите имя автора" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-primary" id="submitArticleButton">Создать статью</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<button id="back-to-top" class="back-to-top">
+  <img src="../image/up.png" alt="Наверх">
+</button>
+
+<script>
+
+     // Получаем кнопку
+var backToTopButton = document.getElementById("back-to-top");
+
+// Добавляем обработчик события при скролле
+window.onscroll = function() {
+  scrollFunction();
+};
+
+function scrollFunction() {
+  // Если пользователь прокрутил вниз на 20px или больше, добавляем класс кнопке
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    backToTopButton.classList.add("visible");
+  } else {
+    // Иначе удаляем класс
+    backToTopButton.classList.remove("visible");
+  }
+}
+
+// Когда пользователь нажимает на кнопку, прокручиваем страницу наверх плавно
+backToTopButton.addEventListener("click", function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+
+</script>
+
+
+<footer class="footer" id="footer">
+  <div class="footer-section">
+    <h2>ещё больше о нас</h2>
+    <p>мы предоставляем финансовую помощь тем, кто в ней нуждается!</p>
+  </div>
+  <div class="footer-section">
+    <h2>ещё ссылки:</h2>
+    <ul>
+      <li><a href="#">вернуться наверх</a></li>
+      <li><a href="#">калькуляторы</a></li>
+      <li><a href="#">вебинары</a></li>
+      <li><a href="#">специалисты</a></li>
+    </ul>
+  </div>
+  <div class="footer-section">
+    <h2>контакты</h2>
+    <p>город Михайловка<br>МППК им. Арнаутова.<br>телефон: 8-999-777-55-33<br>почта: mihppk.yandex.ru</p>
+  </div>
+
+  <script src="https://kit.fontawesome.com/becafe69a4.js" crossorigin="anonymous"></script>
+  <div class="soc-set">
+  <ul class="social">
+    <li><a href="#"><i class="fa-brands fa-vk vk"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-whatsapp whatsapp"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-telegram telegram"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-node node"></i></a></li>
+</ul>
+</div>
+</footer>
+
+<div class="copyright">
+  &copy; 2024 GenFin for MPPK. все права защищены.
+</div>
+
+    
+<!-- jQuery and Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Custom JavaScript for article creation -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    var createArticleButton = document.getElementById('createArticleButton');
+    var submitArticleButton = document.getElementById('submitArticleButton');
+    var articleList = document.getElementById('articleList');
+    var postIdCounter = parseInt(localStorage.getItem('postIdCounter')) || 1; // Get the counter from localStorage or start from 1
+
+    // Load saved articles from localStorage
+    var savedArticles = JSON.parse(localStorage.getItem('articles')) || [];
+    savedArticles.forEach(function(article) {
+        createBlogPost(article.postId, article.title, article.date, article.author, article.content);
+    });
+
+    // Event listener for the "Create Article" button
+    createArticleButton.addEventListener('click', function() {
+        // Show the modal
+        $('#createArticleModal').modal('show');
+    });
+
+    // Event listener for the "Submit Article" button in the modal
+    submitArticleButton.addEventListener('click', function() {
+        var title = document.getElementById('articleTitle').value;
+        var text = document.getElementById('articleText').value;
+        var author = document.getElementById('authorName').value;
+        var date = new Date().toLocaleDateString(); // Current date
+
+        // Create a new article
+        createBlogPost(postIdCounter, title, date, author, text);
+
+        // Save the article to localStorage
+        saveArticleToLocalStorage(postIdCounter, title, date, author, text);
+
+        // Close the modal
+        $('#createArticleModal').modal('hide');
+
+        // Clear the form fields
+        document.getElementById('articleTitle').value = '';
+        document.getElementById('articleText').value = '';
+        document.getElementById('authorName').value = '';
+
+        // Increment the article ID counter
+        postIdCounter++;
+        localStorage.setItem('postIdCounter', postIdCounter); // Save the counter to localStorage
+    });
+
+    // Function to create a new article
+    function createBlogPost(postId, title, date, author, content) {
+        // Create a new article element
+        var newArticle = document.createElement('div');
+        newArticle.className = 'card blog-post';
+        newArticle.id = 'post-' + postId;
+
+        // Create the article title
+        var articleTitle = document.createElement('h2');
+        var articleTitleLink = document.createElement('a');
+        articleTitleLink.href = '#';
+        articleTitleLink.textContent = title;
+        articleTitle.appendChild(articleTitleLink);
+
+        // Create the article meta information
+        var articleMeta = document.createElement('p');
+        articleMeta.className = 'date';
+        articleMeta.textContent = 'Опубликовано ' + date + ' автором ' + author;
+
+        // Create the article content
+        var articleContent = document.createElement('p');
+        articleContent.className = 'text';
+        articleContent.textContent = content;
+
+        // Append the elements to the new article
+        newArticle.appendChild(articleTitle);
+        newArticle.appendChild(articleMeta);
+        newArticle.appendChild(articleContent);
+
+        // Append the new article to the article list
+        articleList.appendChild(newArticle);
+    }
+
+    // Function to save an article to localStorage
+    function saveArticleToLocalStorage(postId, title, date, author, content) {
+        var articles = JSON.parse(localStorage.getItem('articles')) || [];
+        articles.push({
+            postId: postId,
+            title: title,
+            date: date,
+            author: author,
+            content: content
+        });
+        localStorage.setItem('articles', JSON.stringify(articles));
+    }
+});
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>

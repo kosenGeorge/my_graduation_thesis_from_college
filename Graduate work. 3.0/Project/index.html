@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.slim.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="../style/css.css" type="text/css">
+
+<!--FONTS-ШРИФТЫ-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com"> 
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+
+
+    
+
+<title>Financial Genius</title>
+
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="header-content">
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="pageButton" data-page="index.html"><i class="fa-solid fa-house"></i> главная</a></li>
+          <li><a href="/html_doc/page-blog.html" class="pageButton"><i class="fa-brands fa-microblog"></i> блог</a></li>
+          <li><a href="/html_doc/page-instr.html" class="pageButton"><i class="fa-solid fa-wrench"></i> инструменты</a></li>
+        </ul>
+      </nav>
+      <div class="logo">GenFin</div>
+      <div class="nav-links">
+        <a href="https://dzen.ru/thematics/economy" class="pageButton"><i class="fa-solid fa-newspaper"></i> новости</a>
+        <a href="/html_doc/course_vid.html" class="pageButton"><i class="fa-solid fa-chalkboard"></i> курсы и вебинары</a>
+        <a href="/html_doc/o_nas.html" class="pageButton"><i class="fa-solid fa-circle-info"></i> о нас</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="content">
+
+<div class="hero-image" style="background-image: url('../image/banner-1.jpg');">
+  <div class="hero-text"><i class="fa-solid fa-money-bill-trend-up"></i> Финансовый Гений <i class="fa-solid fa-crown"></i></div>
+</div>
+
+
+
+
+
+
+<button type="button" class="btn_help btn-primary" data-toggle="modal" data-target="#chatModal">
+  Наш помощник <i class="fa-solid fa-hand-holding-medical"></i>
+</button>
+
+<style>
+  
+</style>
+
+<!-- Модальное окно -->
+<div class="modal fade" id="chatModal" tabindex="-1" role="dialog" aria-labelledby="chatModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="chatModalLabel" style="align-items: center; text-align: center;">Финансовый помощник</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              <div id="chatMessages">
+                  <!-- Здесь будут отображаться сообщения -->
+              </div>
+          </div>
+          <div class="modal-footer">
+              <div class="input-group">
+                  <input type="text" id="userInput" class="form-control" placeholder="Сообщение" spellcheck="true">
+                  <div class="input-group-append">
+                      <button class="btn btn-primary" type="button" id="sendButton"><i class="fa-solid fa-paper-plane"></i></button>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<script>
+function sendMessageToServer(message) {
+  var sendButton = $('#sendButton');
+  var userInput = $('#userInput');
+
+  // Делаем кнопку недоступной
+  sendButton.prop('disabled', true);
+
+  // Отображаем надпись "Помощник печатает..."
+  var typingMessage = $('<div>').addClass('typing-message animate__animated animate__fadeIn animate__faster').text('Помощник печатает...');
+  userInput.after(typingMessage);
+
+  fetch('http://localhost:3000/send-message', {
+      method: 'POST',
+      headers: {
+          'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ message: message }),
+  })
+  .then(response => response.json())
+  .then(data => {
+      // Удаляем надпись "Помощник печатает..."
+      typingMessage.remove();
+
+      // Делаем кнопку доступной снова
+      sendButton.prop('disabled', false);
+
+      // Отображаем ответ от сервера
+      displayMessage('assistant', data.assistantResponse);
+  })
+  .catch(error => {
+      console.error('Error sending message to server:', error);
+
+      // Удаляем надпись "Помощник печатает..."
+      typingMessage.remove();
+
+      // Делаем кнопку доступной снова
+      sendButton.prop('disabled', false);
+  });
+}
+
+
+// Функция для отображения сообщения в чате
+function displayMessage(sender, message) {
+  var chatMessages = $('#chatMessages');
+  var messageDiv = $('<div>').addClass('chat-message ' + sender + '-message').text(message);
+
+  // Устанавливаем ширину сообщения на основе количества символов
+  var messageLength = message.length;
+  var maxWidth = chatMessages.width() * 0.7; // Максимальная ширина сообщения в 70% ширины чата
+  var minWidth = 125; // Минимальная ширина сообщения
+  var width = Math.min(Math.max(messageLength * 10, minWidth), maxWidth); // Вычисляем ширину сообщения
+  messageDiv.css('width', width + 'px'); // Устанавливаем ширину сообщения
+
+  chatMessages.append(messageDiv);
+  chatMessages.scrollTop(chatMessages[0].scrollHeight); // Прокручиваем до последнего сообщения
+}
+
+// Обработчик отправки сообщения
+$('#sendButton').click(function() {
+  var userMessage = $('#userInput').val();
+  if (userMessage.trim() !== '') {
+      displayMessage('user', userMessage);
+      sendMessageToServer(userMessage);
+      $('#userInput').val(''); // Очищаем поле ввода
+  }
+});
+
+// Обработчик отправки сообщения по нажатию Enter
+$('#userInput').keypress(function(e) {
+  if (e.which == 13) {
+      $('#sendButton').click();
+      e.preventDefault();
+  }
+});
+
+// Обработчик открытия модального окна
+$('#chatModal').on('shown.bs.modal', function () {
+  
+  // При открытии модального окна очищаем историю сообщений
+  $('#chatMessages').empty();
+  displayMessage('assistant', 'Здравствуйте! Я ваш финансовый помощник. Как я могу вам помочь?');
+});
+</script>
+
+  <div class="middle-cont">
+
+    <h2>ДОБРО ПОЖАЛОВАТЬ!</h2>
+    <h4>Вы находитесь на главной странице нашего сайта</h4>
+
+    <p>
+      Данный ресурс предназначен для людей которые хотят обучаться, которым нужна помощь с финансовой грамотностью. Если это Вы - мы рады вас приветствовать на нашем сайте!
+    </p>
+      
+  </div>
+
+<div class="section">
+  <div class="image-container" data-aos="fade-right">
+    <img src="../image/1.jpg" alt="Квадратная картинка 1">
+  </div>
+  <div class="text-container" data-aos="fade-left">
+    <h2>Инструменты</h2>
+    <p>Откройте для себя мир финансовых инструментов! Нажмите кнопку "Инструменты" и начните использовать различные финансовые инструменты для управления своими активами и инвестициями уже сегодня!</p>
+    <button type="button">Инструменты</button>
+    
+  </div>
+</div>
+
+<div class="section">
+  <div class="text-container" data-aos="fade-right">
+    <h2>Обучение</h2>
+    <p>Узнайте и развивайтесь с нашими ресурсами! Нажмите кнопку "Видеоролики и Вебинары" и начните просматривать полезные обучающие материалы, чтобы улучшить свои знания в области финансов уже сегодня!</p>
+    <button type="button">Видеоролики и Вебинары</button>
+  </div>
+  <div class="image-container" data-aos="fade-left">
+    <img src="../image/2.jpg" alt="Квадратная картинка 2">
+  </div>
+</div>
+
+<div class="section">
+  <div class="image-container" data-aos="fade-right">
+    <img src="../image/3.jpg" alt="Квадратная картинка 1">
+  </div>
+  <div class="text-container" data-aos="fade-left">
+    <h2>Новости</h2>
+    <p>Быть в курсе последних событий – ключ к успеху! Нажмите кнопку "Новости" и оставайтесь в курсе актуальных новостей, чтобы принимать обоснованные финансовые решения уже сегодня!</p>
+    <button type="button">Новости</button>
+  </div>
+</div>
+
+<div class="section">
+  <div class="text-container" data-aos="fade-right">
+    <h2>Блог</h2>
+    <p>Читайте и учится с нашим блогом! Нажмите кнопку "Блог" и начните исследовать интересные статьи и советы, чтобы расширить свои знания в области финансов уже сегодня!</p>
+  </div>
+  <div class="image-container" data-aos="fade-left">
+    <img src="../image/4.jpg" alt="Квадратная картинка 2">
+  </div>
+</div>
+
+<div class="section">
+  <div class="image-container" data-aos="fade-right">
+    <img src="../image/3.jpg" alt="Квадратная картинка 1">
+  </div>
+  <div class="text-container" data-aos="fade-left">
+    <h2>О нас...</h2>
+    <p>Узнайте больше о нашей миссии и ценностях! Нажмите кнопку "О Нас" и откройте для себя историю нашей компании, наши достижения и планы на будущее, чтобы лучше понять, как мы можем помочь вам в финансовом развитии уже сегодня!</p>
+  </div>
+</div>
+
+
+<div class="cont_otziv">
+
+
+
+</div>
+
+
+</div>
+
+<button id="back-to-top" class="back-to-top">
+  <img src="../image/up.png" alt="Наверх">
+</button>
+
+<footer class="footer" id="footer">
+  <div class="footer-section">
+    <h2>ещё больше о нас</h2>
+    <p>мы предоставляем финансовую помощь тем, кто в ней нуждается!</p>
+  </div>
+  <div class="footer-section">
+    <h2>ещё ссылки:</h2>
+    <ul>
+      <li><a href="#">вернуться наверх</a></li>
+      <li><a href="#">калькуляторы</a></li>
+      <li><a href="#">вебинары</a></li>
+      <li><a href="#">специалисты</a></li>
+    </ul>
+  </div>
+  <div class="footer-section">
+    <h2>контакты</h2>
+    <p>город Михайловка<br>МППК им. Арнаутова.<br>телефон: 8-999-777-55-33<br>почта: mihppk.yandex.ru</p>
+  </div>
+
+  <script src="https://kit.fontawesome.com/becafe69a4.js" crossorigin="anonymous"></script>
+  <div class="soc-set">
+  <ul class="social">
+    <li><a href="#"><i class="fa-brands fa-vk vk"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-whatsapp whatsapp"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-telegram telegram"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-node node"></i></a></li>
+</ul>
+</div>
+</footer>
+
+<div class="copyright">
+  &copy; 2024 GenFin for MPPK. все права защищены.
+</div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+
+AOS.init();
+    
+  // Function to check if an element is in viewport
+  function isInViewport(element) {
+    const rect = element.getBoundingClientRect();
+    return (
+      rect.top >= 0 &&
+      rect.left >= 0 &&
+      rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+      rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+  }
+
+  // Function to reveal content sections when they enter the viewport
+  function revealContent() {
+    const contentSections = document.querySelectorAll('.content-section');
+    contentSections.forEach(section => {
+      if (isInViewport(section)) {
+        section.classList.add('visible');
+      }
+    });
+  }
+
+  // Reveal content sections on initial page load
+  revealContent();
+
+  // Reveal content sections on scroll
+  window.addEventListener('scroll', revealContent);
+
+  const header = document.querySelector('.header');
+  let lastScrollY = window.scrollY;
+
+  window.addEventListener('scroll', () => {
+    if (lastScrollY < window.scrollY && window.scrollY > 400) {
+      // Scrolling down and past the header's height
+      header.classList.add('hidden');
+    } else if (lastScrollY > window.scrollY) {
+      // Scrolling up
+      header.classList.remove('hidden');
+    }
+    lastScrollY = window.scrollY;
+  });
+
+
+  const sections = document.querySelectorAll('.section');
+
+  window.addEventListener('scroll', () => {
+    const scrollPosition = window.scrollY;
+    sections.forEach((section, index) => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+        section.classList.add('active');
+      } else {
+        section.classList.remove('active');
+      }
+    });
+  });
+
+ // Получаем кнопку
+var backToTopButton = document.getElementById("back-to-top");
+
+// Добавляем обработчик события при скролле
+window.onscroll = function() {
+  scrollFunction();
+};
+
+function scrollFunction() {
+  // Если пользователь прокрутил вниз на 20px или больше, добавляем класс кнопке
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    backToTopButton.classList.add("visible");
+  } else {
+    // Иначе удаляем класс
+    backToTopButton.classList.remove("visible");
+  }
+}
+
+// Когда пользователь нажимает на кнопку, прокручиваем страницу наверх плавно
+backToTopButton.addEventListener("click", function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+
+</script>
+
+</body>
+</html>

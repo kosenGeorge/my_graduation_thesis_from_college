@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/style-page3.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link
+ rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+ href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+
+<!--FONTS-ШРИФТЫ-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com"> 
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+
+
+<title>Financial Genius</title>
+
+</head>
+<body>
+
+  <script src="https://kit.fontawesome.com/becafe69a4.js" crossorigin="anonymous"></script>
+
+  <header class="header" id="header">
+    <div class="header-content">
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="pageButton" data-page="index.html"><i class="fa-solid fa-house"></i> главная</a></li>
+          <li><a href="/html_doc/page-blog.html" class="pageButton"><i class="fa-brands fa-microblog"></i> блог</a></li>
+          <li><a href="/html_doc/page-instr.html" class="pageButton"><i class="fa-solid fa-wrench"></i> инструменты</a></li>
+        </ul>
+      </nav>
+      <div class="logo">GenFin</div>
+      <div class="nav-links">
+        <a href="https://dzen.ru/thematics/economy" class="pageButton"><i class="fa-solid fa-newspaper"></i> новости</a>
+        <a href="/html_doc/course_vid.html" class="pageButton"><i class="fa-solid fa-chalkboard"></i> курсы и вебинары</a>
+        <a href="/html_doc/o_nas.html" class="pageButton"><i class="fa-solid fa-circle-info"></i> о нас</a>
+      </div>
+    </div>
+  </header>
+
+
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init();
+
+    revealContent();
+
+// Reveal content sections on scroll
+window.addEventListener('scroll', revealContent);
+
+const header = document.querySelector('.header');
+let lastScrollY = window.scrollY;
+
+window.addEventListener('scroll', () => {
+  if (lastScrollY < window.scrollY && window.scrollY > 400) {
+    // Scrolling down and past the header's height
+    header.classList.add('hidden');
+  } else if (lastScrollY > window.scrollY) {
+    // Scrolling up
+    header.classList.remove('hidden');
+  }
+  lastScrollY = window.scrollY;
+});
+  </script>
+
+  <div class="section-img section1">
+    <h1 class="h1_text" data-aos="zoom-in-up">Финансовые инструменты</h1>
+  </div>
+    
+
+  <div class="section">
+  
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/vfs_fonts.js"></script>
+
+
+    <form id="loan-form" data-aos="fade-up-right">
+      <h1>Кредитный калькулятор</h1>
+      <label>Сумма кредита:</label>
+      <input type="number" id="amount" placeholder="Введите сумму кредита" required />
+
+      <label>Процентная ставка:</label>
+      <input type="number" step="0.01" id="interest" placeholder="Введите процентную ставку" required />
+
+      <label>Срок погашения:</label>
+      <input type="number" id="years" placeholder="Введите срок погашения в годах" required />
+
+      <input type="submit" value="Рассчитать" />
+  
+
+  <!-- Раздел результатов кредитного калькулятора -->
+  <div id="results" class="result">
+      <!-- График платежей будет добавлен здесь -->
+  </div>
+</form>
+
+  <script>
+      // Функция для расчета ежемесячного платежа
+      function calculatePayment() {
+          // Получаем входные значения
+          var amount = document.getElementById("amount").value;
+          var interest = document.getElementById("interest").value;
+          var years = document.getElementById("years").value;
+
+          // Рассчитываем ежемесячную процентную ставку и количество платежей
+          var monthlyInterest = interest / 100 / 12;
+          var payments = years * 12;
+
+          // Рассчитываем ежемесячный платеж
+          var x = Math.pow(1 + monthlyInterest, payments);
+          var monthlyPayment = (amount * x * monthlyInterest) / (x - 1);
+
+          // Округляем ежемесячный платеж до двух знаков после запятой
+          monthlyPayment = parseFloat(monthlyPayment.toFixed(2));
+
+          // Рассчитываем общую сумму платежа
+          var totalPayment = (monthlyPayment * payments).toFixed(2);
+
+          // Рассчитаем сумму переплат
+          var totalInterest = (totalPayment - amount).toFixed(2);
+
+          // Показываем результаты
+          var html = "<h2>Результаты</h2>";
+          html += "<p>Ежемесячный платеж: " + monthlyPayment.toFixed(2) + "</p>";
+          html += "<p>Общая сумма платежа: " + totalPayment + "</p>";
+          html += "<p>Переплата: " + totalInterest + "</p>";
+
+          // Обновляем раздел результатов
+          document.getElementById("results").innerHTML = html;
+
+          // Создаем кнопку "График платежей" и добавляем ее в раздел результатов
+          var paymentScheduleButton = document.createElement("button");
+          paymentScheduleButton.textContent = "График платежей";
+          paymentScheduleButton.id = "payment-schedule";
+          paymentScheduleButton.addEventListener("click", showPaymentSchedule);
+          document.getElementById("results").appendChild(paymentScheduleButton);
+
+          // Создаем кнопку "Скачать PDF" и добавляем ее в раздел результатов
+          var downloadButton = document.createElement("button");
+          downloadButton.textContent = "Скачать PDF";
+          downloadButton.id = "download-pdf";
+          downloadButton.addEventListener("click", downloadPDF);
+          document.getElementById("results").appendChild(downloadButton);
+      }
+
+      // Функция для отображения графика платежей в новом окне
+      function showPaymentSchedule() {
+          var amount = document.getElementById("amount").value;
+          var interest = document.getElementById("interest").value;
+          var years = document.getElementById("years").value;
+
+          // Рассчитываем ежемесячную процентную ставку и количество платежей
+          var monthlyInterest = interest / 100 / 12;
+          var payments = years * 12;
+
+          // Рассчитываем ежемесячный платеж
+          var x = Math.pow(1 + monthlyInterest, payments);
+          var monthlyPayment = (amount * x * monthlyInterest) / (x - 1);
+
+          // Округляем ежемесячный платеж до двух знаков после запятой
+          monthlyPayment = parseFloat(monthlyPayment.toFixed(2));
+
+          // Генерируем график платежей в виде текста
+          var paymentScheduleText = "График платежей:\n\n";
+          var remainingAmount = amount;
+          for (var i = 1; i <= payments; i++) {
+              var interestPayment = remainingAmount * monthlyInterest;
+              var principalPayment = monthlyPayment - interestPayment;
+              remainingAmount -= principalPayment;
+
+              paymentScheduleText += "Платеж №" + i + ": " + monthlyPayment.toFixed(2) + "\n";
+          }
+
+          // Открываем новое окно с графиком платежей
+          var paymentScheduleWindow = window.open('', '_blank', 'width=600,height=400');
+          paymentScheduleWindow.document.write(paymentScheduleText);
+          paymentScheduleWindow.document.close();
+      }
+
+      // Функция для создания и скачивания PDF
+      function downloadPDF() {
+          var amount = document.getElementById("amount").value;
+          var interest = document.getElementById("interest").value;
+          var years = document.getElementById("years").value;
+
+          // Рассчитываем ежемесячную процентную ставку и количество платежей
+          var monthlyInterest = interest / 100 / 12;
+          var payments = years * 12;
+
+          // Рассчитываем ежемесячный платеж
+          var x = Math.pow(1 + monthlyInterest, payments);
+          var monthlyPayment = (amount * x * monthlyInterest) / (x - 1);
+
+          // Округляем ежемесячный платеж до двух знаков после запятой
+          monthlyPayment = parseFloat(monthlyPayment.toFixed(2));
+
+          // Генерируем график платежей в виде текста
+          var paymentScheduleText = "График платежей:\n\n";
+          var remainingAmount = amount;
+          for (var i = 1; i <= payments; i++) {
+              var interestPayment = remainingAmount * monthlyInterest;
+              var principalPayment = monthlyPayment - interestPayment;
+              remainingAmount -= principalPayment;
+    
+    paymentScheduleText += "Платеж №" + i + ": " + monthlyPayment.toFixed(2) + "<hr>";
+            }
+
+            // Создаем документ PDF
+            var docDefinition = {
+                content: [
+                    { text: 'Кредитный калькулятор', style: 'header' },
+                    { text: 'Результаты вычислений:', style: 'subheader' },
+                    { text: 'Ежемесячный платеж: ' + monthlyPayment.toFixed(2), style: 'body' },
+                    { text: 'Общая сумма платежа: ' + (monthlyPayment * payments).toFixed(2), style: 'body' },
+                    { text: 'Переплата: ' + ((monthlyPayment * payments) - amount).toFixed(2), style: 'body' },
+                    { text: 'График платежей:', style: 'subheader' },
+                    { text: paymentScheduleText, style: 'body' }
+                ],
+                styles: {
+                    header: {
+                        fontSize: 18,
+                        bold: true,
+                        margin: [0, 0, 0, 10]
+                    },
+                    subheader: {
+                        fontSize: 14,
+                        bold: true,
+                        margin: [0, 10, 0, 5]
+                    },
+                    body: {
+                        fontSize: 12,
+                        lineHeight: 1.5
+                    }
+                }
+            };
+
+            // Создаем и скачиваем PDF-документ
+            pdfMake.createPdf(docDefinition).download('График_платежей.pdf');
+        }
+
+        // Прикрепляем функции к событиям
+        document.getElementById("loan-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            calculatePayment();
+        });
+    </script>
+</div>
+
+<div class="section-img section2">
+    <h1 class="h1_text" data-aos="zoom-in-up">Финансовые инструменты</h1>
+  </div>
+
+<div class="section">
+
+  <div class="calculator-ipoteca" data-aos="fade-up-right">
+    <h2>Ипотечный калькулятор</h2>
+    <label for="loanAmount">Сумма ипотеки:</label>
+    <input class="input-ipot" type="number" id="loanAmount" placeholder="Введите сумму кредита" step="1000" min="0">
+    <label for="interestRate">Процентная ставка:</label>
+    <input class="input-ipot" type="number" id="interestRate" placeholder="Введите процентную ставку" step="0.1" min="0">
+    <label for="loanTerm">Срок ипотеки (в месяцах):</label>
+    <input class="input-ipot" type="number" id="loanTerm" placeholder="Введите срок кредита" step="1" min="0">
+    <button class="btn-ipotec" onclick="calculate()">Рассчитать</button>
+    <div id="ipoteca-results" class="result" style="display: none;">
+        <h3>Ежемесячный платеж: <span id="monthlyPayment"></span></h3>
+        <h3>Общая выплата: <span id="totalPayment"></span></h3>
+        <h3>Переплата: <span id="totalInterest"></span></h3>
+        <div id="ipoteca-buttons">
+            <!-- Кнопки будут добавлены здесь -->
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const loanAmount = parseFloat(document.getElementById('loanAmount').value);
+        const interestRate = parseFloat(document.getElementById('interestRate').value) / 100;
+        const loanTerm = parseFloat(document.getElementById('loanTerm').value);
+      
+        const monthlyInterestRate = interestRate / 12;
+        const monthlyPayment = loanAmount * monthlyInterestRate / (1 - (1 + monthlyInterestRate) ** (-loanTerm));
+        const totalPayment = monthlyPayment * loanTerm;
+        const totalInterest = totalPayment - loanAmount;
+      
+        document.getElementById('monthlyPayment').innerText = monthlyPayment.toFixed(2);
+        document.getElementById('totalPayment').innerText = totalPayment.toFixed(2);
+        document.getElementById('totalInterest').innerText = totalInterest.toFixed(2);
+
+        // Показываем результаты и кнопки
+        document.getElementById('ipoteca-results').style.display = 'block';
+
+        // Добавляем кнопки "График платежей" и "Скачать PDF"
+        var paymentScheduleButton = document.createElement("button");
+        paymentScheduleButton.textContent = "График платежей";
+        paymentScheduleButton.id = "ipoteca-payment-schedule";
+        paymentScheduleButton.addEventListener("click", showIpotecaPaymentSchedule);
+        document.getElementById("ipoteca-buttons").appendChild(paymentScheduleButton);
+
+        var downloadButton = document.createElement("button");
+        downloadButton.textContent = "Скачать PDF";
+        downloadButton.id = "ipoteca-download-pdf";
+        downloadButton.addEventListener("click", downloadIpotecaPDF);
+        document.getElementById("ipoteca-buttons").appendChild(downloadButton);
+    }
+
+    // Функция для отображения графика платежей в новом окне
+    function showIpotecaPaymentSchedule() {
+        const loanAmount = parseFloat(document.getElementById('loanAmount').value);
+        const interestRate = parseFloat(document.getElementById('interestRate').value) / 100;
+        const loanTerm = parseFloat(document.getElementById('loanTerm').value);
+
+        const monthlyInterestRate = interestRate / 100 / 12;
+        const monthlyPayment = loanAmount * monthlyInterestRate / (1 - (1 + monthlyInterestRate) ** (-loanTerm));
+
+        let paymentScheduleText = "График платежей:\n\n";
+        let remainingAmount = loanAmount;
+        for (let i = 1; i <= loanTerm; i++) {
+            const interestPayment = remainingAmount * monthlyInterestRate;
+            const principalPayment = monthlyPayment - interestPayment;
+            remainingAmount -= principalPayment;
+
+            paymentScheduleText += `Платеж №${i}: ${monthlyPayment.toFixed(2)}\n`;
+        }
+
+        const paymentScheduleWindow = window.open('', '_blank', 'width=600,height=400');
+        paymentScheduleWindow.document.write(paymentScheduleText);
+        paymentScheduleWindow.document.close();
+    }
+
+    // Функция для создания и скачивания PDF для ипотечного калькулятора
+    function downloadIpotecaPDF() {
+        const loanAmount = parseFloat(document.getElementById('loanAmount').value);
+        const interestRate = parseFloat(document.getElementById('interestRate').value) / 100;
+        const loanTerm = parseFloat(document.getElementById('loanTerm').value);
+
+        const monthlyInterestRate = interestRate / 100 / 12;
+        const monthlyPayment = loanAmount * monthlyInterestRate / (1 - (1 + monthlyInterestRate) ** (-loanTerm));
+
+        let paymentScheduleText = "График платежей:\n\n";
+        let remainingAmount = loanAmount;
+        for (let i = 1; i <= loanTerm; i++) {
+            const interestPayment = remainingAmount * monthlyInterestRate;
+            const principalPayment = monthlyPayment - interestPayment;
+            remainingAmount -= principalPayment;
+
+            paymentScheduleText += `Платеж №${i}: ${monthlyPayment.toFixed(2)}\n`;
+        }
+
+        const docDefinition = {
+            content: [
+                { text: 'Ипотечный калькулятор', style: 'header' },
+                { text: 'Результаты вычислений:', style: 'subheader' },
+                { text: 'Ежемесячный платеж: ' + monthlyPayment.toFixed(2), style: 'body' },
+                { text: 'Общая сумма платежа: ' + (monthlyPayment * loanTerm).toFixed(2), style: 'body' },
+                { text: 'График платежей:', style: 'subheader' },
+                { text: paymentScheduleText, style: 'body' }
+            ],
+            styles: {
+                header: {
+                    fontSize: 18,
+                    bold: true,
+                    margin: [0, 0, 0, 10]
+                },
+                subheader: {
+                    fontSize: 14,
+                    bold: true,
+                    margin: [0, 10, 0, 5]
+                },
+                body: {
+                    fontSize: 12,
+                    lineHeight: 1.5
+                }
+            }
+        };
+
+        pdfMake.createPdf(docDefinition).download('График_платежей_ипотеки.pdf');
+    }
+</script>
+
+<div class="section-img section3">
+  <h1 class="h1_text" data-aos="zoom-in-up">Финансовые инструменты</h1>
+</div>
+
+
+<div class="section">
+
+  <div class="calculator-invest" data-aos="fade-up-right">
+    <h2>Калькулятор инвестиций</h2>
+    <label>Начальная сумма инвестиции:</label>
+    <input class="inp-inv" type="number" id="initialInvestment" placeholder="Введите сумму">
+    <label>Срок инвестиции (в годах):</label>
+    <input class="inp-inv" type="number" id="investmentTerm" placeholder="Введите срок">
+    <label>Годовая ставка доходности (%):</label>
+    <input class="inp-inv" type="number" id="annualInterestRate" placeholder="Ваши предположения о доходности в %"><br>
+    <input type="checkbox" id="complexInterest"> Использовать сложный процент <br>
+    <button class="button-invest" onclick="calculateInvestment()">Рассчитать</button>
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateInvestment() {
+    let initialInvestment = parseFloat(document.getElementById("initialInvestment").value);
+    let investmentTerm = parseFloat(document.getElementById("investmentTerm").value);
+    let annualInterestRate = parseFloat(document.getElementById("annualInterestRate").value);
+    let useComplexInterest = document.getElementById("complexInterest").checked;
+
+    let futureValue = initialInvestment * Math.pow(1 + (annualInterestRate / 100), investmentTerm);
+
+    let resultText = "Будущая стоимость инвестиции: " + futureValue.toFixed(2);
+
+    if (useComplexInterest) {
+        let complexFutureValue = initialInvestment * Math.pow(1 + (annualInterestRate / 100), investmentTerm * 2);
+        resultText += "<br>Доход с использованием сложного процента: " + complexFutureValue.toFixed(2);
+    }
+
+    document.getElementById("result").innerHTML = resultText;
+}
+</script>
+
+<div class="section-img section4">
+  <h1 class="h1_text" data-aos="zoom-in-up">Финансовые инструменты</h1>
+</div>
+
+<div class="section">
+
+  <style>
+
+.wrapper {
+  margin-top: 100px;
+  width: 90%;
+  font-size: 24px;
+  max-width: 43.75em;
+  margin: 2em auto;
+}
+.container {
+  width: 100%;
+}
+.sub-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3em;
+}
+.flex {
+  display: flex;
+  align-items: center;
+}
+.flex-space {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wrapper h3 {
+  color: #363d55;
+  font-weight: 500;
+  margin-bottom: 0.6em;
+}
+.container input {
+  display: block;
+  width: 100%;
+  padding: 0.6em 0.3em;
+  border: 1px solid #d0d0d0;
+  border-radius: 0.3em;
+  color: #414a67;
+  outline: none;
+  font-weight: 400;
+  margin-bottom: 0.6em;
+}
+.container input:focus {
+  border-color: #587ef4;
+}
+.total-amount-container,
+.user-amount-container {
+  background-color: #ffffff;
+  padding: 1.25em 0.9em;
+  border-radius: 0.3em;
+  box-shadow: 0 0.6em 1.2em rgba(28, 0, 80, 0.06);
+}
+.output-container {
+  background-color: #587ef4;
+  color: #ffffff;
+  border-radius: 0.3em;
+  box-shadow: 0 0.6em 1.2em rgba(28, 0, 80, 0.06);
+  margin: 2em 0;
+  padding: 1.2em;
+}
+.output-container p {
+  font-weight: 500;
+  margin-bottom: 0.6em;
+}
+.output-container span {
+  display: block;
+  text-align: center;
+  font-weight: 400;
+  color: #e5e5e5;
+}
+.submit {
+  font-size: 1em;
+  margin-top: 0.8em;
+  background-color: #587ef4;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  padding: 0.6em 1.2em;
+  border-radius: 0.3em;
+  cursor: pointer;
+}
+.list {
+  background-color: #ffffff;
+  padding: 1.8em 1.2em;
+  box-shadow: 0 0.6em 1.2em rgba(28, 0, 80, 0.06);
+  border-radius: 0.6em;
+  max-height: 425px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.sublist-content {
+  width: 100%;
+  border-left: 0.3em solid #587ef4;
+  margin-bottom: 0.6em;
+  padding: 0.5em 1em;
+  display: grid;
+  grid-template-columns: 3fr 2fr 1fr 1fr;
+}
+.product {
+  font-weight: 500;
+  color: #363d55;
+}
+.amount {
+  color: #414a67;
+  margin-left: 20%;
+}
+.icons-container {
+  width: 5em;
+  margin: 1.2em;
+  align-items: center;
+}
+.product-title {
+  margin-bottom: 1em;
+}
+.hide {
+  display: none;
+}
+.error {
+  color: #ff465a;
+}
+.edit {
+  margin-left: auto;
+}
+.edit,
+.delete {
+  background: transparent;
+  cursor: pointer;
+  margin-right: 1.5em;
+  border: none;
+  color: #587ef4;
+}
+@media screen and (max-width: 600px) {
+  .wrapper {
+    font-size: 14px;
+  }
+  .sub-container {
+    grid-template-columns: 1fr;
+    gap: 1em;
+  }
+}
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.button-container button {
+  margin: 0 10px;
+}
+
+  </style>
+
+  <div class="wrapper">
+    <div class="container">
+      <div class="sub-container">
+        <!-- Budget -->
+        <div class="total-amount-container" data-aos="fade-up-right">
+          <h3>Бюджет</h3>
+          <p class="hide error" id="budget-error">
+            Значение не может быть пустым или отрицательным
+          </p>
+          <input
+            type="number"
+            id="total-amount"
+            placeholder="Введите общую сумму"
+          />
+          <button class="submit" id="total-amount-button">Установленный бюджет</button>
+        </div>
+        <!-- Expenditure -->
+        <div class="user-amount-container" data-aos="fade-up-left">
+          <h3>Расходы</h3>
+          <p class="hide error" id="product-title-error">
+            Значения не могут быть пустыми
+          </p>
+          <input
+            type="text"
+            class="product-title"
+            id="product-title"
+            placeholder="Введите название продукта"
+          />
+          <input
+            type="number"
+            id="user-amount"
+            placeholder="Введите стоимость продукта"
+          />
+          <button class="submit" id="check-amount">Сумма чека</button>
+        </div>
+      </div>
+      <!-- Output -->
+      <div class="output-container flex-space" data-aos="fade-right">
+        <div>
+          <p>Общий бюджет</p>
+          <span id="amount">0</span>
+        </div>
+        <div>
+          <p>Расходы</p>
+          <span id="expenditure-value">0</span>
+        </div>
+        <div>
+          <p>Баланс</p>
+          <span id="balance-amount">0</span>
+        </div>
+      </div>
+    </div>
+    <!-- List -->
+    <div class="list" data-aos="fade-left">
+      <h3>Список расходов</h3>
+      <div class="list-container" id="list"></div>
+    </div>
+  </div>
+  <!-- Script -->
+  <script>
+let totalAmount = document.getElementById("total-amount");
+let userAmount = document.getElementById("user-amount");
+const checkAmountButton = document.getElementById("check-amount");
+const totalAmountButton = document.getElementById("total-amount-button");
+const productTitle = document.getElementById("product-title");
+const errorMessage = document.getElementById("budget-error");
+const productTitleError = document.getElementById("product-title-error");
+const productCostError = document.getElementById("product-cost-error");
+const amount = document.getElementById("amount");
+const expenditureValue = document.getElementById("expenditure-value");
+const balanceValue = document.getElementById("balance-amount");
+const list = document.getElementById("list");
+let tempAmount = 0;
+//Set Budget Part
+totalAmountButton.addEventListener("click", () => {
+  tempAmount = totalAmount.value;
+  //empty or negative input
+  if (tempAmount === "" || tempAmount < 0) {
+    errorMessage.classList.remove("hide");
+  } else {
+    errorMessage.classList.add("hide");
+    //Set Budget
+    amount.innerHTML = tempAmount;
+    //Set Balance
+    balanceValue.innerText = tempAmount - expenditureValue.innerText;
+    //Clear Input Box
+    totalAmount.value = "";
+  }
+});
+//Function To Disable Edit and Delete Button
+const disableButtons = (bool) => {
+  let editButtons = document.getElementsByClassName("edit");
+  Array.from(editButtons).forEach((element) => {
+    element.disabled = bool;
+  });
+};
+//Function To Modify List Elements
+const modifyElement = (element, edit = false) => {
+  let parentDiv = element.parentElement;
+  let currentBalance = balanceValue.innerText;
+  let currentExpense = expenditureValue.innerText;
+  let parentAmount = parentDiv.querySelector(".amount").innerText;
+  if (edit) {
+    let parentText = parentDiv.querySelector(".product").innerText;
+    productTitle.value = parentText;
+    userAmount.value = parentAmount;
+    disableButtons(true);
+  }
+  balanceValue.innerText = parseInt(currentBalance) + parseInt(parentAmount);
+  expenditureValue.innerText =
+    parseInt(currentExpense) - parseInt(parentAmount);
+  parentDiv.remove();
+};
+//Function To Create List
+const listCreator = (expenseName, expenseValue) => {
+  let sublistContent = document.createElement("div");
+  sublistContent.classList.add("sublist-content", "flex-space");
+  list.appendChild(sublistContent);
+  sublistContent.innerHTML = `<p class="product">${expenseName}</p><p class="amount">${expenseValue}</p>`;
+  let editButton = document.createElement("button");
+  editButton.classList.add("fa-solid", "fa-pen-to-square", "edit");
+  editButton.style.fontSize = "1.2em";
+  editButton.addEventListener("click", () => {
+    modifyElement(editButton, true);
+  });
+  let deleteButton = document.createElement("button");
+  deleteButton.classList.add("fa-solid", "fa-trash-can", "delete");
+  deleteButton.style.fontSize = "1.2em";
+  deleteButton.addEventListener("click", () => {
+    modifyElement(deleteButton);
+  });
+  sublistContent.appendChild(editButton);
+  sublistContent.appendChild(deleteButton);
+  document.getElementById("list").appendChild(sublistContent);
+};
+//Function To Add Expenses
+checkAmountButton.addEventListener("click", () => {
+  //empty checks
+  if (!userAmount.value || !productTitle.value) {
+    productTitleError.classList.remove("hide");
+    return false;
+  }
+  //Enable buttons
+  disableButtons(false);
+  //Expense
+  let expenditure = parseInt(userAmount.value);
+  //Total expense (existing + new)
+  let sum = parseInt(expenditureValue.innerText) + expenditure;
+  expenditureValue.innerText = sum;
+  //Total balance(budget - total expense)
+  const totalBalance = tempAmount - sum;
+  balanceValue.innerText = totalBalance;
+  //Create list
+  listCreator(productTitle.value, userAmount.value);
+  //Empty inputs
+  productTitle.value = "";
+  userAmount.value = "";
+});
+  </script>
+
+
+</div>
+
+<div class="section-img section4">
+  <h1 class="h1_text" data-aos="zoom-in-up">Совсем скоро у нас появятся новые калькуляторы и другие инструменты!</h1>
+</div>
+
+
+<button id="back-to-top" class="back-to-top">
+  <img src="../image/up.png" alt="Наверх">
+</button>
+
+<script>
+
+     // Получаем кнопку
+var backToTopButton = document.getElementById("back-to-top");
+
+// Добавляем обработчик события при скролле
+window.onscroll = function() {
+  scrollFunction();
+};
+
+function scrollFunction() {
+  // Если пользователь прокрутил вниз на 20px или больше, добавляем класс кнопке
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    backToTopButton.classList.add("visible");
+  } else {
+    // Иначе удаляем класс
+    backToTopButton.classList.remove("visible");
+  }
+}
+
+// Когда пользователь нажимает на кнопку, прокручиваем страницу наверх плавно
+backToTopButton.addEventListener("click", function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+
+</script>
+
+<footer class="footer" id="footer">
+  <div class="footer-section">
+    <h2>ещё больше о нас</h2>
+    <p>мы предоставляем финансовую помощь тем, кто в ней нуждается!</p>
+  </div>
+  <div class="footer-section">
+    <h2>ещё ссылки:</h2>
+    <ul>
+      <li><a href="#">вернуться наверх</a></li>
+      <li><a href="#">калькуляторы</a></li>
+      <li><a href="#">вебинары</a></li>
+      <li><a href="#">специалисты</a></li>
+    </ul>
+  </div>
+  <div class="footer-section">
+    <h2>контакты</h2>
+    <p>город Михайловка<br>МППК им. Арнаутова.<br>телефон: 8-999-777-55-33<br>почта: mihppk.yandex.ru</p>
+  </div>
+
+  <script src="https://kit.fontawesome.com/becafe69a4.js" crossorigin="anonymous"></script>
+  <div class="soc-set">
+  <ul class="social">
+    <li><a href="#"><i class="fa-brands fa-vk vk"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-whatsapp whatsapp"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-telegram telegram"></i></a></li>
+    <li><a href="#"><i class="fa-brands fa-node node"></i></a></li>
+</ul>
+</div>
+</footer>
+
+<div class="copyright">
+  &copy; 2024 GenFin for MPPK. все права защищены.
+</div>
+    
+</body>
+</html>

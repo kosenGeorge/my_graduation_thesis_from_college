@@ -1,0 +1,500 @@
+* {
+  font-family: "Jost", sans-serif;  
+  font-optical-sizing: auto; 
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Jost", sans-serif;  
+  font-optical-sizing: auto;  
+  font-size: 28px;
+  font-weight: 500;  
+  font-style: normal; 
+  overflow-x: hidden;
+  color: black;
+  background-color: white;
+  transition: color 5s, background-color 5s;
+  text-decoration: none;
+}
+
+.header {
+  background-color: #000000;
+  color: #fff;
+  padding: 10px 0;
+  text-align: center;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  transition: top 0.3s ease-in-out;
+  border-bottom-right-radius: 25%;
+  border-bottom-left-radius: 25%;
+}
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.header.hidden {
+  top: -50px;
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.nav-links {
+  font-size: 22px;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-links li {
+  margin: 0 10px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links li:hover {
+  transform: scale(1.2);
+  color: inherit;
+  text-decoration: none;
+}
+.nav-links a:hover {
+  transform: scale(1.2);
+  color: inherit;
+  text-decoration: none;
+}
+
+
+.logo {
+  display: inline-block;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0 20px;
+  color: lightgreen;
+}
+
+#back-to-top {
+  position: fixed;
+  width: 75px;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 50%;
+  opacity: 0; /* По умолчанию кнопка полностью прозрачна */
+  transform: translateY(0%);
+	transition: ease-out 200ms; /* Транзиция для плавного появления и исчезновения */
+}
+
+#back-to-top.visible {
+  opacity: 1; /* Кнопка становится видимой */
+}
+
+#back-to-top:hover {
+	transform: translateY(-22%);
+}
+
+#back-to-top::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 100%;
+	height: 200%;
+	transform: translateY(-30%);
+	background-color: rgba(0, 0, 0, 0);
+	display: block;
+}
+
+#back-to-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.hero-image {
+  margin-top: 3%;
+  width: 70%;
+  height: 650px;
+  background-image: url('image/banner-1.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  border-bottom-left-radius: 35px;
+  border-bottom-right-radius: 35px;
+}
+
+
+.hero-text {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 85px;
+  font-weight: 700;  
+  text-transform: lowercase;
+  color: #ffffff;
+  text-shadow: 5px 5px 5px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.hero-text:hover {
+  transform: scale(1.1);
+}
+
+
+.middle-cont {
+  font-family: "Jost", sans-serif;  
+  font-optical-sizing: auto; 
+  text-align: center;
+  width: 70%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.middle-cont p {
+  text-decoration: solid;
+}
+
+
+.section {
+  text-align: center;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 98vh;
+}
+
+.image-container, .text-container {
+  font-family: "Jost", sans-serif;  
+  font-optical-sizing: auto; 
+  width: 50%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.image-container img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #888;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+@media (max-width: 768px) {
+  .image {
+    max-width: 50%;
+  }
+}
+
+.footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 20px 25% 40px 25%; /* Отступы по бокам в 10% от ширины экрана */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Выравнивание элементов по левому краю */
+}
+.footer-section {
+  width: 100%;
+  margin-bottom: 20px;
+}
+.footer-section h3 {
+  margin-top: 0;
+}
+.footer-section ul {
+  list-style-type: none;
+  padding-left: 200px;
+}
+.footer-section p {
+  padding-left: 200px;
+}
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+.footer-section ul li a {
+  color: #fff;
+  text-decoration: none;
+}
+.footer-section ul li a:hover {
+  text-decoration: underline;
+}
+
+.social {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.social li {
+  position: relative;
+  list-style: none;
+  margin: 0 50px;
+  cursor: pointer;
+}
+.social li a {
+  text-decoration: none;
+}
+.social li a .fa-brands {
+  font-size: 3em;
+  color: #222;
+}
+.social li a::before {
+  font-family: "FontAwesome";
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 3em;
+  height: 0;
+  overflow: hidden;
+  transition: 0.5s ease-in-out;
+}
+
+.social li:nth-child(1) a::before {
+  content: "\f189";
+  color: #080e79;
+  border-bottom: 4px solid #1d2374;
+}
+.social li:nth-child(2) a::before {
+  content: "\f232";
+  color: #25D366;
+  border-bottom: 4px solid #25D366;
+}
+.social li:nth-child(3) a::before {
+  content: "\f2c6";
+  color: #009cfd;
+  border-bottom: 4px solid #1DA1F2;
+}
+.social li:nth-child(4) a::before {
+  content: "\f419";
+  color: #ffffff;
+  border-bottom: 4px solid #515cff;
+}
+.social li:hover a::before {
+  height: 100%;
+}
+
+
+.copyright {
+  text-align: center;
+  width: 100%;
+  background-color: #222;
+  padding: 10px 0;
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+  }
+  .nav-links {
+    margin-top: 1em;
+  }
+}
+
+
+
+
+
+
+.btn_help{
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 20px;
+  position:absolute;
+  margin: 0 auto;
+  left: 25px;
+  bottom: 830px;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background-color 0.5s, transform 0.5s;
+}
+
+.btn_help:hover {
+  background-color: #b30000;
+  transform: scale(1.1);
+}
+
+.btn_help i {
+  margin-right: 10px;
+  transition: transform 0.3s;
+}
+
+.btn_help:hover i {
+  transform: translateX(5px);
+}
+.btn_help:focus {
+  all: none;
+}
+
+
+.modal {
+display: none; /* Отображаем модальное окно */
+position: fixed;
+z-index: 1050; /* Выше других элементов */
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+overflow: hidden; /* Убираем прокрутку */
+outline: 0;
+}
+
+.modal-dialog {
+position: relative;
+width: auto;
+margin: 10px;
+align-items: center;
+text-align: center;
+
+}
+
+.modal-content {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(0%, 0%); /* Центрируем модальное окно */
+width: 1420px; /* Ширина модального окна */
+max-width: 1420px; /* Ограничиваем максимальную ширину */
+height: 880px;
+background-color: #fefefe;
+border: 1px solid #888;
+border-radius: 25px;
+box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+font-size: 0.9em; /* Уменьшаем размер текста */
+}
+
+/* Дополнительные стили для модального окна */
+.modal-header,
+.modal-footer {
+padding: 25px;
+
+}
+.modal-header{
+background-color: #007bff;
+color: whitesmoke;
+font-weight:bold;
+}
+.modal-body {
+padding: 20px;
+max-height: calc(100vh - 210px);
+overflow-y: auto;
+ /* Добавляем прокрутку, если содержимое больше */
+}
+
+/* Стили для анимации */
+.animate__animated {
+animation-duration: 0.5s;
+}
+
+/* Стили для анимации "Помощник печатает..." */
+.typing-message {
+position: absolute;
+top: -75px;
+left: 0;
+right: 0;
+text-align: center;
+color: #999;
+font-size: 0.7em; /* Уменьшаем размер текста в сообщении о печатании */
+}
+
+/* Стили для кнопки отправки сообщения */
+#sendButton {
+width: 100px;
+padding: 10px;
+}
+
+/* Стили для поля ввода сообщения */
+/* Стили для сообщений в чате */
+.chat-message {
+margin-bottom: 10px;
+padding: 10px;
+border-radius: 25px;
+max-width: 70%; /* Ограничиваем максимальную ширину сообщения */
+animation: fadeIn 0.5s; /* Добавляем анимацию */
+word-wrap: break-word; /* Разрешаем перенос слов */
+}
+
+.user-message {
+background-color: #007bff;
+color: white;
+padding: 25px;
+text-align: justify ;
+margin-left: auto; /* Выравниваем сообщения пользователя по правому краю */
+}
+
+.assistant-message {
+background-color: #f8f9fa;
+padding: 25px;
+color: #212529;
+text-align: justify ;
+margin-right: auto; /* Выравниваем сообщения ассистента по левому краю */
+}
+
+/* Анимация для сообщений */
+@keyframes fadeIn {
+from {
+  opacity: 0;
+}
+to {
+  opacity: 1;
+}
+}
+
+/* Стили для поля ввода сообщения */
+#userInput {
+width: 70%;
+padding: 10px;
+border: 1px solid #ced4da;
+border-radius: 5px;
+font-size: 1em;
+font-weight:bold;
+
+}
+
+#userInput:focus-visible {
+outline: none;
+}
+
+/* Стили для мобильных устройств */
+@media screen and (max-width: 600px) {
+.modal-content {
+  width: 90%; /* Уменьшаем ширину модального окна для мобильных устройств */
+}
+}

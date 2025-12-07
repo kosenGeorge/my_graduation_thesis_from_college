@@ -1,0 +1,304 @@
+@-webkit-keyframes up-in {
+    from {
+      opacity: 0;
+      bottom: 0%;
+    }
+    to {
+      opacity: 1;
+      bottom: 50%;
+    }
+  }
+  @keyframes up-in {
+    from {
+      opacity: 0;
+      bottom: 0%;
+    }
+    to {
+      opacity: 1;
+      bottom: 50%;
+    }
+  }
+
+  .back-button {
+    margin: 75px;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.back-button:hover {
+    background-color: #b30000;
+    transform: scale(1.1);
+}
+
+.back-button i {
+    margin-right: 10px;
+    transition: transform 0.3s;
+}
+
+.back-button:hover i {
+    transform: translateX(-5px);
+}
+
+  .fill {
+    
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  box{
+      text-align:center;
+  }
+  box .box-overlay{
+    transition: background-color 0.3s, transform 0.3s;
+    border-radius: 25px;
+      background:rgba(0,0,0,.5);
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center
+  }
+
+  box .box-overlay:hover{
+    border-radius: 25px;
+      background:rgba(0,0,0,.2);
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center
+  }
+  box h2{
+      color:white
+  }
+  box button{
+      background:black;
+      color:white;
+      border:none;
+      padding:7px;
+      font-size:14px;
+  }
+  body,
+  html {
+    background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%);
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Raleway', sans-serif;
+  }
+  .flex-row {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    -ms-flex-pack: distribute;
+        justify-content: space-around;
+  }
+  .container {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    -ms-flex-pack: distribute;
+        justify-content: space-around;
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    overflow: auto;
+    background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%);
+    position: relative;
+  }
+  .container.no-scroll {
+    overflow: hidden;
+  }
+  .page {
+    width: 80%;
+    padding: 10px;
+    background-image: linear-gradient(15deg, #0f4667 0%, #2a6973 150%);
+  }
+  @media (max-width: 600px) {
+    .page {
+      width: 90%;
+    }
+  }
+  .grid {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    -ms-flex-pack: distribute;
+        justify-content: space-around;
+  }
+  .grid .grid-item {
+    width: 33%;
+    position: relative;
+  }
+  .grid .grid-item:after {
+    content: '';
+    display: block;
+    margin-top: 100%;
+  }
+  @media (max-width: 600px) {
+    .grid .grid-item {
+      width: 50%;
+    }
+  }
+  .box {
+    border-radius: 25px;
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    background-color: white;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center top;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .box img {
+    width: 100%;
+    -webkit-transition: -webkit-transform 0.6s ease;
+    transition: -webkit-transform 0.6s ease;
+    transition: transform 0.6s ease;
+    transition: transform 0.6s ease, -webkit-transform 0.6s ease;
+  }
+  .box.selected {
+    opacity: 0;
+  }
+  .box.on-top {
+    cursor: default;
+    -webkit-transition: all 0.4s ease;
+    transition: all 0.4s ease;
+    -webkit-box-shadow: 2px 2px 19px -2px rgba(0, 0, 0, 0.44);
+            box-shadow: 2px 2px 19px -2px rgba(0, 0, 0, 0.44);
+  }
+  .box.image-out img {
+    -webkit-transform: translateY(-100%);
+            transform: translateY(-100%);
+  }
+  .content {
+    position: absolute;
+    padding: 20px 40px;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    -webkit-transition: opacity 0.5s ease;
+    transition: opacity 0.5s ease;
+  }
+  .show .content {
+    opacity: 1;
+  }
+  @media (max-width: 600px) {
+    .content {
+      padding: 10px 20px;
+    }
+  }
+  .scroller {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+  }
+  .scroller h1 {
+    color: white;
+    width: 100%;
+    margin-bottom: 30px;
+    position: absolute;
+    bottom: 50%;
+    text-align: center;
+    -webkit-animation: up-in 1s ease;
+            animation: up-in 1s ease;
+  }
+  .top-up.ng-hide-add,
+  .top-up.ng-hide-remove {
+    -webkit-transition: 0s ease top;
+    transition: 0s ease top;
+  }
+  .top-up.ng-hide-add-active,
+  .top-up.ng-hide-remove-active {
+    -webkit-transition: 0.6s ease top;
+    transition: 0.6s ease top;
+  }
+  .top-up.ng-hide-add {
+    top: 0;
+  }
+  .top-up.ng-hide-add.ng-hide-add-active {
+    top: 100%;
+  }
+  .top-up.ng-hide-remove {
+    top: 100%;
+  }
+  .top-up.ng-hide-remove.ng-hide-remove-active {
+    top: 0;
+  }
+  .fullscreen-background {
+    overflow-y: auto;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: #333;
+    -webkit-transition: top 0.5s ease;
+    transition: top 0.5s ease;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  .fullscreen-background.show {
+    top: 0;
+  }
+  .close-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    color: white;
+    cursor: pointer;
+  }
+  .close-button i {
+    font-size: 35px;
+  }
+  .close-button:hover {
+    color: #ddd;
+  }
+  
